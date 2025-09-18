@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>{{ hospital.name }}</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body class="container py-4">
+<h2>{{ hospital.name }}</h2>
+<p>{{ hospital.address }}, {{ hospital.city }}</p>
+<h4>Beds</h4>
+<table class="table"><thead><tr><th>Ward</th><th>Bed</th><th>Occupied</th></tr></thead><tbody>
+{% for b in beds %}
+  <tr><td>{{ b.ward }}</td><td>{{ b.bed_number }}</td><td>{{ 'Yes' if b.is_occupied else 'No' }}</td></tr>
+{% endfor %}
+</tbody></table>
+
+<h4>Book OPD Token</h4>
+<form method="post" action="/book_token" class="row g-2">
+  <input type="hidden" name="hospital_id" value="{{ hospital.id }}"/>
+  <div class="col-md-4"><input name="name" class="form-control" placeholder="Patient name"></div>
+  <div class="col-md-3">
+    <select name="priority" class="form-control">
+      <option value="regular">Regular</option>
+      <option value="emergency">Emergency</option>
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-success">Book</button></div>
+</form>
+
+<h4 class="mt-4">Tokens (latest first)</h4>
+<table class="table"><thead><tr><th>Patient</th><th>Priority</th><th>Status</th><th>When</th></tr></thead><tbody>
+{% for t in tokens %}
+  <tr><td>{{ t.patient_name }}</td><td>{{ t.priority }}</td><td>{{ t.status }}</td><td>{{ t.created_at }}</td></tr>
+{% endfor %}
+</tbody></table>
+<a href="/hospitals">Back to list</a>
+</body></html>
